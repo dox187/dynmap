@@ -1,0 +1,20 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Gradle build without S3",
+			"type": "shell",
+			"command": "./gradlew.bat",
+			"args": [
+				"-PnoS3=true",
+				"setup",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gradle"
+			],
+			"group": "build"
+		}
+	]
+}

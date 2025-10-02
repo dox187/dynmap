@@ -27,15 +27,22 @@ eclipse {
 }
 
 allprojects  {
+  // Toggle S3 repo with -PnoS3=true to skip GitHub Packages when building locally without credentials
+  def enableS3 = !(project.hasProperty('noS3') && project.property('noS3').toString().toBoolean())
   repositories {
      mavenLocal()
      maven { url 'https://libraries.minecraft.net/' }
+   // GitHub Packages repo used for S3-lite snapshots. Requires credentials if S3 support is enabled.
+   // Set -Pgpr.user=YOUR_GH_USER -Pgpr.key=YOUR_TOKEN or define USERNAME/TOKEN env vars.
+   // Alternatively, build with -PnoS3=true to skip these deps in DynmapCore and avoid hitting this repo.
+   if (enableS3) {
      maven { url "https://maven.pkg.github.com/linktosriram/s3-lite"
-          credentials {
-              username = project.findProperty("gpr.user") ?: System.getenv("USERNAME")
-              password = project.findProperty("gpr.key") ?: System.getenv("TOKEN")
-          }
+        credentials {
+          username = project.findProperty("gpr.user") ?: System.getenv("USERNAME")
+          password = project.findProperty("gpr.key") ?: System.getenv("TOKEN")
+        }
      }
+   }
      maven { url "https://oss.sonatype.org/content/repositories/releases" }
      maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
      maven { url "https://repo.mikeprimm.com" }
